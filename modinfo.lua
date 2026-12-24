@@ -1,5 +1,5 @@
 name = "Keep Following"
-version = "0.21.1"
+version = "0.21.2"
 description = [[Version: ]]
     .. version
     .. "\n\n"
@@ -11,7 +11,7 @@ description = [[Version: ]]
     .. version
     .. [[:]]
     .. "\n"
-    .. [[- Fixed built-in character actions changing]]
+    .. [[- Fixed action key sticking after focus loss]]
 author = "Depressed DST Modders"
 api_version = 10
 forumthread = ""
