@@ -95,6 +95,80 @@ local _KEY_ACTION = GetKeyFromConfig("key_action")
 local _KEY_PUSH = GetKeyFromConfig("key_push")
 local _PUSH_WITH_RMB = GetModConfigData("push_with_rmb")
 
+--- Key state
+-- @section key-state
+
+-- TheInput:IsKeyDown() reads the raw engine key state, which can remain stuck after the window
+-- loses focus. Track the configured keys from key events instead and reset that state on focus
+-- changes so a missed key-up cannot keep the action key held down.
+
+local _KEY_ACTION_DOWN = false
+local _KEY_EVENTS_SUPPORTED = TheInput ~= nil and TheInput.AddKeyHandler ~= nil
+local _KEY_PUSH_DOWN = false
+
+local function IsConfiguredKeyEvent(key, configured)
+    if key == nil or configured == nil or configured == -1 then
+        return false
+    elseif key == configured then
+        return true
+    elseif configured == _G.KEY_SHIFT then
+        return key == _G.KEY_LSHIFT or key == _G.KEY_RSHIFT
+    elseif configured == _G.KEY_CTRL then
+        return key == _G.KEY_LCTRL or key == _G.KEY_RCTRL
+    elseif configured == _G.KEY_ALT then
+        return key == _G.KEY_LALT or key == _G.KEY_RALT
+    end
+    return false
+end
+
+local function IsActionKeyDown()
+    if _KEY_ACTION == nil or _KEY_ACTION < 0 then
+        return false
+    elseif _KEY_EVENTS_SUPPORTED then
+        return _KEY_ACTION_DOWN
+    end
+    return TheInput ~= nil and TheInput:IsKeyDown(_KEY_ACTION) or false
+end
+
+local function IsPushKeyDown()
+    if _KEY_PUSH == nil or _KEY_PUSH < 0 then
+        return false
+    elseif _KEY_EVENTS_SUPPORTED then
+        return _KEY_PUSH_DOWN
+    end
+    return TheInput ~= nil and TheInput:IsKeyDown(_KEY_PUSH) or false
+end
+
+local function ResetKeyStates()
+    _KEY_ACTION_DOWN = false
+    _KEY_PUSH_DOWN = false
+end
+
+if _KEY_EVENTS_SUPPORTED then
+    TheInput:AddKeyHandler(function(key, down)
+        local is_down = down and true or false
+        if IsConfiguredKeyEvent(key, _KEY_ACTION) then
+            _KEY_ACTION_DOWN = is_down
+        end
+        if IsConfiguredKeyEvent(key, _KEY_PUSH) then
+            _KEY_PUSH_DOWN = is_down
+        end
+    end)
+end
+
+local function HookFocusEvent(name)
+    local original = _G[name]
+    _G[name] = function(...)
+        ResetKeyStates()
+        if original then
+            return original(...)
+        end
+    end
+end
+
+HookFocusEvent("OnFocusLost")
+HookFocusEvent("OnFocusGained")
+
 --- Actions
 -- @section actions
 
@@ -188,6 +262,7 @@ ACTION_TENT_PUSH = AddClientAction(
 -- @section player
 
 local function OnPlayerActivated(player, world)
+    ResetKeyStates()
     player:AddComponent("keepfollowing")
 
     local keepfollowing = player.components.keepfollowing
@@ -215,6 +290,7 @@ local function OnPlayerActivated(player, world)
 end
 
 local function OnPlayerDeactivated(player)
+    ResetKeyStates()
     player:RemoveComponent("keepfollowing")
     DebugString("Player", player:GetDisplayName(), "deactivated")
 end
@@ -257,7 +333,7 @@ local function PlayerActionPickerPostInit(playeractionpicker, player)
     local OldDoGetMouseActions = playeractionpicker.DoGetMouseActions
     playeractionpicker.DoGetMouseActions = function(self, position, given_target)
         local lmb, rmb = OldDoGetMouseActions(self, position, given_target)
-        if TheInput:IsKeyDown(_KEY_ACTION) then
+        if IsActionKeyDown() then
             local keepfollowing = player.components.keepfollowing
             local buffered = self.inst:GetBufferedAction()
 
@@ -288,9 +364,9 @@ local function PlayerActionPickerPostInit(playeractionpicker, player)
             if target:HasTag("tent") and target:HasTag("hassleeper") then
                 if _PUSH_WITH_RMB then
                     lmb = BufferedAction(player, target, ACTION_TENT_FOLLOW)
-                elseif TheInput:IsKeyDown(_KEY_PUSH) then
+                elseif IsPushKeyDown() then
                     lmb = BufferedAction(player, target, ACTION_TENT_PUSH)
-                elseif not TheInput:IsKeyDown(_KEY_PUSH) then
+                else
                     lmb = BufferedAction(player, target, ACTION_TENT_FOLLOW)
                 end
             end
@@ -298,9 +374,9 @@ local function PlayerActionPickerPostInit(playeractionpicker, player)
             if keepfollowing:CanBeLeader(target) then
                 if _PUSH_WITH_RMB then
                     lmb = BufferedAction(player, target, ACTION_FOLLOW)
-                elseif TheInput:IsKeyDown(_KEY_PUSH) and keepfollowing:CanBePushed(target) then
+                elseif IsPushKeyDown() and keepfollowing:CanBePushed(target) then
                     lmb = BufferedAction(player, target, ACTION_PUSH)
-                elseif not TheInput:IsKeyDown(_KEY_PUSH) then
+                else
                     lmb = BufferedAction(player, target, ACTION_FOLLOW)
                 end
             end
