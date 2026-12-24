@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove "Hide Changelog" configuration
 - Remove changelog from modinfo
 
+### Fixed
+
+- Fix action key sticking after focus loss
+
 ## [0.21.1] - 2026-10-31
 
 ### Fixed
