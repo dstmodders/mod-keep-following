@@ -57,7 +57,7 @@ install:
 		--exclude 'config.ld' \
 		--exclude 'CONTRIBUTING.md' \
 		--exclude 'description.txt*' \
-		--exclude 'doc/' \
+		--exclude 'docs/' \
 		--exclude 'lcov.info' \
 		--exclude 'luacov*' \
 		--exclude 'Makefile' \
@@ -71,7 +71,18 @@ install:
 		"${DST_MODS}/mod-keep-following/"
 
 ldoc:
-	@find ./doc/* -type f -not -name Dockerfile -not -name docker-stack.yml -not -wholename ./doc/ldoc/ldoc.css -delete
+	@find ./docs/ -type f \( \
+		-not -wholename './docs/.dockerignore' \
+		-not -wholename './docs/Dockerfile' \
+		-not -wholename './docs/docker-stack.yml' \
+		-not -wholename './docs/ldoc/ldoc.css' \
+	\) \
+	-delete
+	@find ./docs/ -type d \( \
+		-not -wholename './docs/' \
+		-not -wholename './docs/ldoc' \
+	\) \
+	-delete
 	@ldoc .
 
 lint:
