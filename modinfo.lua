@@ -11,7 +11,7 @@ description = [[Version: ]]
     .. version
     .. [[:]]
     .. "\n"
-    .. [[- Fixed action key sticking after focus loss]]
+    .. [[- Fixed 2-second freeze before an action starts]]
 author = "Depressed DST Modders"
 api_version = 10
 forumthread = ""
