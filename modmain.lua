@@ -409,16 +409,23 @@ SDK.OnLoadComponent("playercontroller", function(__self, player)
         end
 
         if _COMPATIBILITY == "alternative" then
-            if control == CONTROL_PRIMARY and not down then
-                if TheInput:GetHUDEntityUnderMouse() or self:IsAOETargeting() then
-                    return original_fn(self, control, down)
+            if
+                (control == CONTROL_PRIMARY or control == CONTROL_SECONDARY)
+                and not TheInput:GetHUDEntityUnderMouse()
+                and not self:IsAOETargeting()
+            then
+                local act = control == CONTROL_PRIMARY and self:GetLeftMouseAction()
+                    or self:GetRightMouseAction()
+                if act and act.action and IsOurAction(act.action) then
+                    if down then
+                        -- Consume the press locally and start the action immediately.
+                        OurMouseAction(act)
+                        return
+                    else
+                        original_fn(self, control, down)
+                        return
+                    end
                 end
-                OurMouseAction(self:GetLeftMouseAction())
-            elseif control == CONTROL_SECONDARY and not down then
-                if TheInput:GetHUDEntityUnderMouse() or self:IsAOETargeting() then
-                    return original_fn(self, control, down)
-                end
-                OurMouseAction(self:GetRightMouseAction())
             end
         end
 
@@ -427,25 +434,33 @@ SDK.OnLoadComponent("playercontroller", function(__self, player)
 
     if _COMPATIBILITY == "recommended" then
         SDK.OverrideMethod(__self, "OnLeftClick", function(original_fn, self, down)
-            if
-                not down
-                and not self:IsAOETargeting()
-                and not TheInput:GetHUDEntityUnderMouse()
-                and OurMouseAction(self:GetLeftMouseAction())
-            then
-                return
+            if not self:IsAOETargeting() and not TheInput:GetHUDEntityUnderMouse() then
+                local act = self:GetLeftMouseAction()
+                if act and act.action and IsOurAction(act.action) then
+                    if down then
+                        -- Consume the press locally and start the action immediately.
+                        OurMouseAction(act)
+                    else
+                        original_fn(self, false)
+                    end
+                    return
+                end
             end
             original_fn(self, down)
         end, SDK.OVERRIDE.ORIGINAL_NONE)
 
         SDK.OverrideMethod(__self, "OnRightClick", function(original_fn, self, down)
-            if
-                not down
-                and not self:IsAOETargeting()
-                and not TheInput:GetHUDEntityUnderMouse()
-                and OurMouseAction(self:GetRightMouseAction())
-            then
-                return
+            if not self:IsAOETargeting() and not TheInput:GetHUDEntityUnderMouse() then
+                local act = self:GetRightMouseAction()
+                if act and act.action and IsOurAction(act.action) then
+                    if down then
+                        -- Consume the press locally and start the action immediately.
+                        OurMouseAction(act)
+                    else
+                        original_fn(self, false)
+                    end
+                    return
+                end
             end
             original_fn(self, down)
         end, SDK.OVERRIDE.ORIGINAL_NONE)
