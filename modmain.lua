@@ -466,16 +466,25 @@ local function PlayerControllerPostInit(playercontroller, player)
         end
 
         if _COMPATIBILITY == "alternative" then
-            if control == CONTROL_PRIMARY and not down then
-                if TheInput:GetHUDEntityUnderMouse() or self:IsAOETargeting() then
-                    return OldOnControl(self, control, down)
+            local is_mouse_action = control == CONTROL_PRIMARY
+                or (_PUSH_WITH_RMB and control == CONTROL_SECONDARY)
+            if
+                is_mouse_action
+                and not TheInput:GetHUDEntityUnderMouse()
+                and not self:IsAOETargeting()
+            then
+                local act = control == CONTROL_PRIMARY and self:GetLeftMouseAction()
+                    or self:GetRightMouseAction()
+                if act and act.action and IsOurAction(act.action) then
+                    if down then
+                        -- Consume the press locally and start the action immediately.
+                        OurMouseAction(act)
+                        return
+                    else
+                        OldOnControl(self, control, down)
+                        return
+                    end
                 end
-                OurMouseAction(self:GetLeftMouseAction())
-            elseif _PUSH_WITH_RMB and control == CONTROL_SECONDARY and not down then
-                if TheInput:GetHUDEntityUnderMouse() or self:IsAOETargeting() then
-                    return OldOnControl(self, control, down)
-                end
-                OurMouseAction(self:GetRightMouseAction())
             end
         end
 
@@ -485,13 +494,17 @@ local function PlayerControllerPostInit(playercontroller, player)
     if _COMPATIBILITY == "recommended" then
         local OldOnLeftClick = playercontroller.OnLeftClick
         playercontroller.OnLeftClick = function(self, down)
-            if
-                not down
-                and not self:IsAOETargeting()
-                and not TheInput:GetHUDEntityUnderMouse()
-                and OurMouseAction(self:GetLeftMouseAction())
-            then
-                return
+            if not self:IsAOETargeting() and not TheInput:GetHUDEntityUnderMouse() then
+                local act = self:GetLeftMouseAction()
+                if act and act.action and IsOurAction(act.action) then
+                    if down then
+                        -- Consume the press locally and start the action immediately.
+                        OurMouseAction(act)
+                    else
+                        OldOnLeftClick(self, false)
+                    end
+                    return
+                end
             end
             OldOnLeftClick(self, down)
         end
@@ -499,13 +512,17 @@ local function PlayerControllerPostInit(playercontroller, player)
         if _PUSH_WITH_RMB then
             local OldOnRightClick = playercontroller.OnRightClick
             playercontroller.OnRightClick = function(self, down)
-                if
-                    not down
-                    and not self:IsAOETargeting()
-                    and not TheInput:GetHUDEntityUnderMouse()
-                    and OurMouseAction(self:GetRightMouseAction())
-                then
-                    return
+                if not self:IsAOETargeting() and not TheInput:GetHUDEntityUnderMouse() then
+                    local act = self:GetRightMouseAction()
+                    if act and act.action and IsOurAction(act.action) then
+                        if down then
+                            -- Consume the press locally and start the action immediately.
+                            OurMouseAction(act)
+                        else
+                            OldOnRightClick(self, false)
+                        end
+                        return
+                    end
                 end
                 OldOnRightClick(self, down)
             end
