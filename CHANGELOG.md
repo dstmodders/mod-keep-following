@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove "Hide Changelog" configuration
 - Remove changelog from modinfo
 
+## [0.21.3] - 2026-12-26
+
+### Fixed
+
+- Fix 2-second freeze before an action starts
+
 ## [0.21.2] - 2026-12-24
 
 ### Fixed
@@ -314,7 +320,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release.
 
-[unreleased]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.2...HEAD
+[unreleased]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.3...HEAD
+[0.21.3]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.2...v0.21.3
 [0.21.2]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.1...v0.21.2
 [0.21.1]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.0...v0.21.1
 [0.21.0]: https://github.com/dstmodders/mod-keep-following/compare/v0.20.1...v0.21.0
