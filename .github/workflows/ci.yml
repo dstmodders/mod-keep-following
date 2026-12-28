@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - no-sdk
+      - develop-no-sdk
   pull_request:
     branches:
       - no-sdk
+      - develop-no-sdk
 
 env:
   SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
