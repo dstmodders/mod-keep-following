@@ -2,7 +2,7 @@ GIT_LATEST_TAG := $(shell git describe --abbrev=0)
 MODINFO_VERSION := $(shell grep '^version.*=' < modinfo.lua | awk -F'= ' '{ print $$2 }' | tr -d '"')
 NAME := mod-keep-following
 PRETTIER_GLOBAL_DIR := /usr/local/share/.config/yarn/global
-WORKSHOP_ID := 1896055525
+WORKSHOP_ID := 1835465557
 
 # Source: https://stackoverflow.com/a/10858332
 __check_defined = $(if $(value $1),, $(error Undefined $1$(if $2, ($2))))
