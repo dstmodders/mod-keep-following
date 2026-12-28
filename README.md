@@ -1,8 +1,8 @@
 # mod-keep-following
 
-[![CI]](https://github.com/dstmodders/mod-keep-following/actions/workflows/ci.yml)
-[![CD]](https://github.com/dstmodders/mod-keep-following/actions/workflows/deploy.yml)
-[![Codecov]](https://codecov.io/gh/dstmodders/mod-keep-following)
+[![CI]](https://github.com/dstmodders/mod-keep-following/actions/workflows/ci.yml?query=branch%3Ano-sdk)
+[![CD]](https://github.com/dstmodders/mod-keep-following/actions/workflows/cd.yml?query=branch%3Ano-sdk)
+[![Codecov]](https://codecov.io/gh/dstmodders/mod-keep-following/branch/no-sdk)
 
 [![Keep Following](preview.gif)](https://steamcommunity.com/sharedfiles/filedetails/?id=1835465557)
 
@@ -52,8 +52,8 @@ https://docs.dstmodders.com/keep-following/no-sdk/
 
 Released under the [MIT License](https://opensource.org/licenses/MIT).
 
-[cd]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-keep-following/cd.yml?branch=main&label=cd&logo=github
-[ci]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-keep-following/ci.yml?branch=main&label=ci&logo=github
+[cd]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-keep-following/cd.yml?branch=no-sdk&label=cd&logo=github
+[ci]: https://img.shields.io/github/actions/workflow/status/dstmodders/mod-keep-following/ci.yml?branch=no-sdk&label=ci&logo=github
 [codecov]: https://img.shields.io/codecov/c/github/dstmodders/mod-keep-following/no-sdk?logo=codecov&label=codecov
 [don't starve together]: https://www.klei.com/games/dont-starve-together
 [ldoc]: https://stevedonovan.github.io/ldoc/
