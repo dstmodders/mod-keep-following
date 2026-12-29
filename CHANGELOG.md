@@ -10,15 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add "Reverse Buttons" configuration
-- Add "Target Entities" configuration
 - Add "Target Indicator Usage" configuration
 - Add equipped "Bush Hat" and "Snurtle Shell Armor" hide support
 - Add following through wormholes support
 
 ### Changed
 
-- Change author
 - Migrate to the new mod SDK
+
+## [0.22.0] - 2026-12-28
+
+### Added
+
+- Add "Target Entities" configuration
+
+### Changed
+
 - Standardize configurations
 
 ### Removed
@@ -325,7 +332,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release.
 
-[unreleased]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.3...HEAD
+[unreleased]: https://github.com/dstmodders/mod-keep-following/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.3...v0.22.0
 [0.21.3]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.2...v0.21.3
 [0.21.2]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.1...v0.21.2
 [0.21.1]: https://github.com/dstmodders/mod-keep-following/compare/v0.21.0...v0.21.1
