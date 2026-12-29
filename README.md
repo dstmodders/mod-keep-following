@@ -4,6 +4,9 @@
 [![CD]](https://github.com/dstmodders/mod-keep-following/actions/workflows/cd.yml?query=branch%3Av0.21)
 [![Codecov]](https://codecov.io/gh/dstmodders/mod-keep-following/branch/v0.21)
 
+> [!NOTE]
+> This branch is the `v0.21.x` maintenance line. No further development is required; it is superseded by the [no-sdk](https://github.com/dstmodders/mod-keep-following/tree/no-sdk) and [develop-no-sdk](https://github.com/dstmodders/mod-keep-following/tree/develop-no-sdk) branches.
+
 [![Keep Following](preview.gif)](https://steamcommunity.com/sharedfiles/filedetails/?id=1835465557)
 
 ## Overview
