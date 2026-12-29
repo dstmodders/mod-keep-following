@@ -21,8 +21,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          submodules: true
       - name: Lint
         uses: dstmodders/action@2c75c4d232f86d778729d3066d1db82b76ab1df3 # main
         with:
@@ -37,8 +35,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          submodules: true
       - name: Test
         uses: dstmodders/action@2c75c4d232f86d778729d3066d1db82b76ab1df3 # main
         with:
