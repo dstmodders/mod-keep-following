@@ -1,8 +1,8 @@
 # mod-keep-following
 
-[![CI]](https://github.com/dstmodders/mod-keep-following/actions/workflows/ci.yml)
-[![CD]](https://github.com/dstmodders/mod-keep-following/actions/workflows/deploy.yml)
-[![Codecov]](https://codecov.io/gh/dstmodders/mod-keep-following)
+[![CI]](https://github.com/dstmodders/mod-keep-following/actions/workflows/ci.yml?query=branch%3Amain)
+[![CD]](https://github.com/dstmodders/mod-keep-following/actions/workflows/cd.yml?query=branch%3Amain)
+[![Codecov]](https://codecov.io/gh/dstmodders/mod-keep-following/branch/main)
 
 [![Keep Following](preview.gif)](https://steamcommunity.com/sharedfiles/filedetails/?id=1835465557)
 
